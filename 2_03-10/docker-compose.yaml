@@ -4,11 +4,15 @@ services:
     ports:
       - 5001:5001
     command: ["serve", "-s", "-l", "5001", "build"]
-    depends_on:
-      - backend
 
   backend:
     image: shuttershone/hello-backend
     ports:
       - 8080:8080
+    environment:
+        REDIS_HOST: redis
     command: ["./server"]
+    restart: unless-stopped
+
+  redis:
+    image: redis
