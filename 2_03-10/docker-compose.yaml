@@ -1,17 +1,13 @@
 services:
   frontend:
     image: shuttershone/hello-frontend
-    ports:
-      - 5001:5001
     container_name: frontend
 
   backend:
     image: shuttershone/hello-backend
-    ports:
-      - 8080:8080
     environment:
       - REDIS_HOST=redis
-      - POSTGRES_HOST=pgdb
+      - POSTGRES_HOST=db
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=password
       - POSTGRES_DATABASE=postgres
@@ -19,13 +15,13 @@ services:
     restart: unless-stopped
     container_name: backend
     depends_on:
-      - pgdb
+      - db
 
   redis:
     image: redis
     container_name: redis
 
-  pgdb:
+  db:
     image: postgres:18
     restart: unless-stopped
     environment:
@@ -33,7 +29,7 @@ services:
       POSTGRES_PASSWORD: password
     volumes:
       - ./database:/var/lib/postgresql
-    container_name: pgdb
+    container_name: db
 
   nginx:
     image: nginx
