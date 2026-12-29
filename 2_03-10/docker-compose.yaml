@@ -1,13 +1,12 @@
-## UPdate
 services:
   frontend:
-    image: shuttershone/hello-frontend-pxy
+    image: shuttershone/hello-frontend
     ports:
       - 5001:5001
     container_name: frontend
 
   backend:
-    image: shuttershone/hello-backend-pxy
+    image: shuttershone/hello-backend
     ports:
       - 8080:8080
     environment:
