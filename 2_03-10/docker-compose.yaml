@@ -4,6 +4,8 @@ services:
     ports:
       - 5001:5001
     container_name: frontend
+    #environment:
+      #REACT_APP_BACKEND_URL: http://localhost:8000
 
   backend:
     image: shuttershone/hello-backend
@@ -15,6 +17,7 @@ services:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=password
       - POSTGRES_DATABASE=postgres
+      - REQUEST_ORIGIN=http://localhost:8000
     restart: unless-stopped
     container_name: backend
     depends_on:
