@@ -1,4 +1,3 @@
-#update
 services:
   frontend:
     image: shuttershone/hello-frontend
@@ -15,7 +14,7 @@ services:
       - POSTGRES_HOST=pgdb
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=password
-      - POSTGRES_DATABASE=postgres
+      - POSTGRES_DB=postgres
     restart: unless-stopped
     container_name: backend
     depends_on:
