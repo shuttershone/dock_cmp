@@ -14,7 +14,7 @@ services:
       - POSTGRES_HOST=pgdb
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=password
-      - POSTGRES_DB=postgres
+      - POSTGRES_DATABASE=postgres
     restart: unless-stopped
     container_name: backend
     depends_on:
@@ -30,7 +30,7 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: password
-      POSTGRES_DB: postgres
+      POSTGRES_DATABASE: postgres
     volumes:
       - db:/var/lib/postgresql
     container_name: pgdb
