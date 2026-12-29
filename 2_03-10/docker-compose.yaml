@@ -1,3 +1,4 @@
+# UPDATE DONT FORGET TO DOCKER PUSH
 services:
   frontend:
     image: shuttershone/hello-frontend:latest
