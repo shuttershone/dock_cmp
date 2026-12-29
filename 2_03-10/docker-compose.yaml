@@ -1,11 +1,10 @@
-#UPDATE
 services:
   frontend:
-    image: shuttershone/hello-frontend
+    image: shuttershone/hello-frontend:latest
     container_name: frontend
 
   backend:
-    image: shuttershone/hello-backend
+    image: shuttershone/hello-backend:latest
     environment:
       - REDIS_HOST=redis
       - POSTGRES_HOST=db
