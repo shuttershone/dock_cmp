@@ -27,6 +27,10 @@ services:
   pgdb:
     image: postgres:18
     restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: postgres
     volumes:
       - db:/var/lib/postgresql
     container_name: pgdb
